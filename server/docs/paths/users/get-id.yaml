@@ -1,5 +1,10 @@
 get:
   summary: Get a user by their ID
+  description: >
+    Retrieves a user's profile. If the account is private (`privacy: private`), everyone except
+    the account's owner and moderators only gets the header information (name, photo, headline,
+    pronouns, title, majors and so on). Their phone number, skills, socials, projects and
+    follower and following lists come back empty.
   tags:
     - Users
   parameters:

@@ -2053,6 +2053,28 @@ New Profile page style rules
   color: var(--primary-color);
 }
 
+/* Shown on a private account instead of Contact Me, Skills, Gallery and Projects */
+#profile-private {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 260px;
+  margin: 20px 0;
+  padding: 40px 20px;
+  background-color: var(--header-color);
+  border-radius: 10px;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+}
+
 @media only screen and (max-width: 1250px) {
   #profile-names {
     flex-direction: column;

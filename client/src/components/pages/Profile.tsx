@@ -146,6 +146,12 @@ const Profile = (/*userProfile: any*/) => {
 
   const isViewingOwnProfile = userID > 0 && Number(profileID) === userID;
 
+  // A private account only shows its header to other people. The server already leaves the rest
+  // out of the data it sends (the owner and moderators still get everything), so this is what
+  // swaps the empty sections for a message.
+  const isPrivateToViewer =
+    displayedProfile?.privacy === 'private' && !isViewingOwnProfile && !isUserMod;
+
   const projectSearchData = fullProjectList?.map(
     (project: Project) => {
       return { name: project.title, description: project.hook };
@@ -1502,6 +1508,11 @@ const Profile = (/*userProfile: any*/) => {
             </div>
           </div> : ""}
 
+          {isPrivateToViewer ? (
+            <div id="profile-private">
+              <h2>This Account is Private</h2>
+            </div>
+          ) : (<>
           {showGallery ? userGallery : ""}
 
           <div id="profile-extra">
@@ -1780,6 +1791,7 @@ const Profile = (/*userProfile: any*/) => {
                 userId={userID as number}
               />
             </div> : ""}
+          </>)}
         </div>
       </main>
     </div >
