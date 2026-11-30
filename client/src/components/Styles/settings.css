@@ -821,3 +821,55 @@ input:checked+.slider:before {
     gap: 10px;
   }
 }
+
+/* Public / Private switch in the Privacy section */
+#settings-page .privacy-switch {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+  border: 2px solid var(--primary-color);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+#settings-page .privacy-option {
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 8px 28px;
+  color: var(--primary-color);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#settings-page .privacy-option[aria-checked='true'] {
+  background-color: var(--primary-color);
+  color: var(--invert-text);
+}
+
+#settings-page .privacy-option:hover:not([aria-checked='true']):not(:disabled) {
+  background-color: var(--header-color);
+}
+
+/* keep the segment from lifting on hover like other page buttons, it would poke out of the pill */
+#settings-page .privacy-option:hover {
+  transform: none;
+}
+
+#settings-page .privacy-option:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: -3px;
+}
+
+#settings-page .privacy-option:disabled {
+  cursor: default;
+}
+
+#settings-page .privacy-help {
+  max-width: 360px;
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  text-align: left;
+}

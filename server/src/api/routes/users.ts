@@ -15,6 +15,7 @@ import { getUserByUsername } from '#controllers/users/get-user/get-by-username.t
 import { getOtherUserProjects } from '#controllers/users/get-user-proj.ts';
 import requiresModerator from '#middleware/authorization/requires-mod.ts';
 import injectCurrentUser from '#middleware/inject-current-user.ts';
+import { hidePrivateProfile } from '#middleware/privacy/hide-private-profile.ts';
 import { getBlacklistedUsers } from '../controllers/users/blacklist/get-blacklisted-users.ts';
 import requiresLogin from '../middleware/authorization/requires-login.ts';
 import { userExistsAt } from '../middleware/validators/user-exists-at.ts';
@@ -75,27 +76,53 @@ router.get('/:id', getUserById);
 //#endregion
 
 //#region Sub id routes (/:id/...)
+//Everything below that lists things belonging to a user gives an empty result when the user's
+//account is private, unless the person asking is that user or a moderator (hidePrivateProfile)
+
 //Gets another user's projects
-router.get('/:id/projects/', getOtherUserProjects);
+router.get('/:id/projects/', hidePrivateProfile('id', []), getOtherUserProjects);
 
 //Gets a user's gallery images and videos. Public, so people who aren't logged in can look at profiles
-router.get('/:userId/gallery/images', userExistsAt('path', 'userId'), getGalleryImageController);
+router.get(
+  '/:userId/gallery/images',
+  userExistsAt('path', 'userId'),
+  hidePrivateProfile('userId', []),
+  getGalleryImageController,
+);
 
-router.get('/:userId/gallery/videos', userExistsAt('path', 'userId'), getGalleryVideoController);
+router.get(
+  '/:userId/gallery/videos',
+  userExistsAt('path', 'userId'),
+  hidePrivateProfile('userId', []),
+  getGalleryVideoController,
+);
 
 //Gets projects user is following
 router.get(
   '/:id/followings/projects',
   userExistsAt('path', 'id'),
   requiresLogin,
+  hidePrivateProfile('id', { projects: [], count: 0, apiUrl: '' }),
   getProjectsFollowing,
 );
 
 //Gets users user is following
-router.get('/:id/followings/people', userExistsAt('path', 'id'), requiresLogin, getUserFollowing);
+router.get(
+  '/:id/followings/people',
+  userExistsAt('path', 'id'),
+  requiresLogin,
+  hidePrivateProfile('id', { users: [], count: 0, apiUrl: '' }),
+  getUserFollowing,
+);
 
 //Gets users that follow this user
-router.get('/:id/followers', userExistsAt('path', 'id'), requiresLogin, getUserFollowers);
+router.get(
+  '/:id/followers',
+  userExistsAt('path', 'id'),
+  requiresLogin,
+  hidePrivateProfile('id', { users: [], count: 0, apiUrl: '' }),
+  getUserFollowers,
+);
 //#endregion
 
 export default router;

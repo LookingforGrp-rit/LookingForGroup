@@ -22,7 +22,11 @@ components:
         bio:
           type: string
         privacy:
-          $ref: 'enums.yaml#/components/schemas/Visibility'
+          allOf:
+            - $ref: 'enums.yaml#/components/schemas/Visibility'
+          description: >
+            Whether the account is public or private. A private account only shows its header
+            to other people. Any other value is rejected with a 400.
         phoneNumber:
           type: string
         profileImage:

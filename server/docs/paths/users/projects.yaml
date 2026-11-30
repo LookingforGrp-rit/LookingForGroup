@@ -1,6 +1,8 @@
 get:
   summary: Get another user's projects
-  description: Retrieve projects of a user (not current user)
+  description: >
+    Retrieve projects of a user (not current user). If the account is private, the list is
+    empty for everyone except the account's owner and moderators.
   tags:
     - Users
   parameters:

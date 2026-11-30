@@ -2,7 +2,9 @@ get:
   summary: Gets all gallery videos for a user.
   tags:
     - Users
-  description: Retrieves all videos stored in a user's gallery. Public, no login required.
+  description: >
+    Retrieves all videos stored in a user's gallery. Public, no login required. If the account
+    is private, the list is empty for everyone except the account's owner and moderators.
   parameters:
     - in: path
       name: userId
