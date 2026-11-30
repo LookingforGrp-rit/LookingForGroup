@@ -39,6 +39,17 @@ export const updateUserInfo = async (req: AuthenticatedRequest, res: Response): 
     return;
   }
 
+  //an account can only be public or private
+  if (body.privacy !== undefined && !['public', 'private'].includes(body.privacy)) {
+    const resBody: ApiResponse = {
+      status: 400,
+      error: 'Invalid privacy value: must be "public" or "private"',
+      data: null,
+    };
+    res.status(400).json(resBody);
+    return;
+  }
+
   const updates: Parameters<typeof updateUserInfoService>[1] = {
     ...body,
     privacy: undefined,

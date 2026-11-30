@@ -6,6 +6,7 @@ import { ThemeIcon } from '../ThemeIcon';
 import { useNavigate } from 'react-router-dom';
 import { useState, useContext, SetStateAction, useEffect, useCallback } from 'react';
 import { Header } from '../Header';
+import { PrivacySwitch } from '../PrivacySwitch';
 //import PasswordValidator from 'password-validator';
 import ToTopButton from '../ToTopButton';
 import * as paths from '../../constants/routes';
@@ -53,6 +54,10 @@ const Settings = (userProfile: any) => {
   // Stateful variables responsible for displaying settings
   const [themeOption, setThemeOption] = useState(theme === 'dark' ? 'Dark Mode' : 'Light Mode');
   // const [visibilityOption, setVisibilityOption] = useState('Public Account');
+
+  // Saving the Public / Private switch
+  const [privacySaving, setPrivacySaving] = useState(false);
+  const [privacyError, setPrivacyError] = useState('');
 
   const [notValid, setNotValid] = useState(true);
 
@@ -128,6 +133,28 @@ const Settings = (userProfile: any) => {
   const navHome = () => {
     navigate(paths.routes.HOME);
   }
+
+  /**
+   * Saves the Public / Private switch as soon as it is clicked. The switch changes right away
+   * and goes back to what it was if saving fails.
+   * @param newPrivacy The setting to switch to
+   */
+  const updatePrivacy = async (newPrivacy: 'public' | 'private') => {
+    if (!userInfo || userInfo.privacy === newPrivacy || privacySaving) return;
+
+    const previous = userInfo.privacy;
+    setPrivacyError('');
+    setPrivacySaving(true);
+    setUserInfo((current) => current && { ...current, privacy: newPrivacy });
+
+    const response = await editUser({ privacy: newPrivacy } as UpdateUserInput);
+
+    if (response.error || response.status !== 200) {
+      setUserInfo((current) => current && { ...current, privacy: previous });
+      setPrivacyError("Couldn't save your privacy setting. Please try again.");
+    }
+    setPrivacySaving(false);
+  };
 
   // TODO: Function needed to check password!
   // TODO: Function needed to check field validity (e.g. is this actually an email?)
@@ -969,6 +996,19 @@ const Settings = (userProfile: any) => {
                     </DropdownContent>
                   </Dropdown>
                 </div> */}
+              </div>
+            </div>
+            <hr />
+            {/* Privacy */}
+            <div className="settings-row">
+              <h2 className="settings-header">Privacy</h2>
+              <div className="settings-column">
+                <PrivacySwitch
+                  privacy={userInfo.privacy}
+                  onChange={updatePrivacy}
+                  saving={privacySaving}
+                  error={privacyError}
+                />
               </div>
             </div>
             <hr />
